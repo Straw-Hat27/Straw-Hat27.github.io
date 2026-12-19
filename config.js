@@ -20,3 +20,5 @@ window.SP_CONFIG={
     // {emoji:'🎮',title:'Play GameName',text:'Free to play',cta:'Play now',url:'https://...'}
   ]
 };
+supabaseUrl:'https://pustbhfqwffdyvucvgsz.supabase.co',
+supabaseKey:'sb_publishable_iXpEh2_7qpbHBBXNbY8sng_E98oN4vV',
