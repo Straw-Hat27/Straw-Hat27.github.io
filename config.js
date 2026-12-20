@@ -4,6 +4,8 @@ window.SP_CONFIG={
   firebaseProject:'study-pal-32245',
   firebaseKey:'AIzaSyBv7SItvacKMGmzoy_zre0SfG1STVeDUio',
 
+  gaId:'G-WF317YWK3N',
+  
   donateText:'bKash / Nagad: 01XXXXXXXXX (Personal)',
   donateUrl:'',
   adSeconds:6,
