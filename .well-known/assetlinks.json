@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.studypal.bd",
+        "sha256_cert_fingerprints": ["46:A9:58:53:8E:6B:87:86:32:07:B2:78:D4:6E:37:1B:6F:A3:69:1B:A6:03:18:33:D8:29:0E:C8:E0:F9:00:69"]
+      }
+    }]
