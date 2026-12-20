@@ -22,3 +22,6 @@ window.SP_CONFIG={
 };
 supabaseUrl:'https://pustbhfqwffdyvucvgsz.supabase.co',
 supabaseKey:'sb_publishable_iXpEh2_7qpbHBBXNbY8sng_E98oN4vV',
+
+  firebaseProject:'study-pal-32245',
+firebaseKey:'AIzaSyBv7SItvacKMGmzoy_zre0SfG1STVeDUio',
