@@ -5,12 +5,7 @@ supabaseKey:'sb_publishable_iXpEh2_7qpbHBBXNbY8sng_E98oN4vV',
 
   firebaseProject:'study-pal-32245',
 firebaseKey:'AIzaSyBv7SItvacKMGmzoy_zre0SfG1STVeDUio',
-  // ---- Backend (paste once; users never see or type these) ----
-  supabaseUrl:'',     // https://xxxx.supabase.co
-  supabaseKey:'',     // the "anon public" key (safe to put here)
-  firebaseProject:'', // Firebase project ID (for events / tournaments)
-  firebaseKey:'',     // Firebase "Web API key"
-
+ 
   donateUrl:'',
   adSeconds:6,        // ads cannot be closed before this many seconds
   adGapHours:3,       // 2nd daily ad: after first finished task/focus, or after this many hours
