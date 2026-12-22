@@ -1,15 +1,33 @@
 {
-  "name": "StudyPal",
-  "short_name": "StudyPal",
-  "description": "Study planner with focus timer, XP, challenges and a leaderboard",
-  "start_url": "./index.html",
+  "id": "/",
+  "name": "মনোযোগ",
+  "short_name": "মনোযোগ",
+  "description": "Focus timer, tasks, ranks and seasons for students",
+  "lang": "bn",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#E9F3FF",
   "theme_color": "#E9F3FF",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
