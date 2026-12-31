@@ -288,8 +288,8 @@ const nameBadges=(uid,ti)=>{const sl=[];if(isTop(uid))sl.push('top');if(!String(
 function tierOf(k,v){let i=0;RK[k].t.forEach((x,j)=>{if(v>=x[2])i=j});return i}
 const statVal=(k,s)=>k==='xp'?s.xp_season:k==='time'?Math.floor(s.total_min/60):k==='streak'?s.best_streak:k==='tasks'?s.tasks_done:s.cards_done;
 const myStats=()=>({xp_season:S.season.xp,season_key:seasonKey(),total_min:totalMin(),best_streak:S.streak.best,tasks_done:S.totals.tasks,cards_done:S.totals.cards,badges:Object.keys(S.badges).length,level:lvl(S.xp),xp_total:S.xp,name:S.profile.name,avatar:S.profile.avatar});
-const seasonKey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
-const seasonDaysLeft=()=>{const n=new Date();return Math.ceil((new Date(n.getFullYear(),n.getMonth()+1,1)-n)/864e5)};
+const seasonKey=(d=new Date())=>`${d.getFullYear()}-${pad(2*Math.floor(d.getMonth()/2)+1)}`;
+const seasonDaysLeft=()=>{const n=new Date(),sm=2*Math.floor(n.getMonth()/2);return Math.ceil((new Date(n.getFullYear(),sm+2,1)-n)/864e5)};
 function seasonRoll(){const k=seasonKey();if(S.season.k===k)return;if(S.season.k){S.seasons[S.season.k]=tierOf('xp',S.season.xp);setTimeout(()=>toast('🏁 New season started! Ranks were reset.'),2500)}S.season={k,xp:0}}
 /* ---------- XP, badges, effects ---------- */
 const BADGES=[
@@ -437,9 +437,21 @@ async function grChatLoad(id){const L=$('#gcList');if(!L){clearInterval(GCI);ret
 function purgeChat(){const n=Date.now();if(S.lastPurge&&n-S.lastPurge<36e5)return;S.lastPurge=n;sbRpc('purge_old_group_messages',{}).catch(()=>{})}
 const x_id=v=>String(v).replace(/[^0-9]/g,'');
 async function checkInvites(quiet){if(!sbOn()||!S.auth||!S.profile.uid)return;try{const me=encodeURIComponent(S.profile.uid),[a,b]=await Promise.all([sbGet(`${sbUrl()}/rest/v1/group_members?uid=eq.${me}&status=eq.invited&select=group_id`),sbGet(`${sbUrl()}/rest/v1/friends?friend_uid=eq.${me}&status=eq.pending&select=uid`)]);const g=a.ok?(await a.json()).length:0,f=b.ok?(await b.json()).length:0;ntInv(f,g);try{const q=await sbGet(`${sbUrl()}/rest/v1/group_add_requests?status=eq.pending&by_uid=neq.${me}&select=id`);if(q.ok){const n=(await q.json()).length;if(n&&n!==S.nt.ga)ntAdd({kind:'guild',txt:bn(`🗳 ${n}টা বন্ধুর নাম গিল্ডে যোগ করার জন্য তোমার অনুমোদনের অপেক্ষায় আছে!`)});S.nt.ga=n;save()}}catch(e){}if(!quiet&&(f||g))toast([f?`👋 ${f} friend request${f>1?'s':''}`:'',g?`📩 ${g} guild invite${g>1?'s':''}`:''].filter(Boolean).join(' · ')+' in Compete')}catch(e){}}
-async function loadMeta(){if(!sbOn())return;const d=new Date(),prev=seasonKey(new Date(d.getFullYear(),d.getMonth()-1,1)),U=`${sbUrl()}/rest/v1/season_ranks?season_key=eq.${prev}`;
- try{const[a,b]=await Promise.all([fetch(U+'&uid=not.like.npc*&xp_season=gte.5000&select=uid,name,avatar,xp_season&order=xp_season.desc&limit=100',{headers:sbH()}),Promise.resolve({ok:true,json:async()=>[]})]);
-  if(a.ok&&b.ok){const tp=(await a.json()).map((x,i)=>({...x,pos:i+1}));S.meta={prev,top:tp,res:[]};save();checkMedals();$('#top').innerHTML=vTop();if(S.ui.tab==='rank'&&S.ui.rt==='fame')$('#view').innerHTML=vRank()}}catch(e){}}
+async function fetchPrevTop(U){
+ const H=sbH();
+ let r=await fetch(U+'&uid=not.like.npc*&select=uid,name,avatar,xp_season&order=xp_season.desc&limit=100',{headers:H});
+ if(r.ok){const rows=await r.json();return rows.filter(x=>(+x.xp_season||0)>=5000).slice(0,100)}
+ console.warn('[loadMeta] xp_season query failed, status',r.status,await r.text().catch(()=>''));
+ r=await fetch(U+'&uid=not.like.npc*&select=uid,name,avatar,pos&order=pos.asc&limit=100',{headers:H});
+ if(r.ok)return r.json();
+ console.error('[loadMeta] fallback query failed, status',r.status);
+ return null;
+}
+async function loadMeta(){if(!sbOn())return;const d=new Date(),prev=seasonKey(new Date(d.getFullYear(),2*Math.floor(d.getMonth()/2)-2,1)),U=`${sbUrl()}/rest/v1/season_ranks?season_key=eq.${prev}`;
+ try{const rows=await fetchPrevTop(U);
+  if(!rows){console.warn('[loadMeta] keeping previous Top 100 data');return}
+  const tp=rows.map((x,i)=>({...x,pos:i+1}));S.meta={prev,top:tp,res:[]};save();checkMedals();$('#top').innerHTML=vTop();if(S.ui.tab==='rank'&&S.ui.rt==='fame')$('#view').innerHTML=vRank()
+ }catch(e){console.error('[loadMeta]',e)}}
 const fv=v=>!v?null:'stringValue' in v?v.stringValue:'integerValue' in v?+v.integerValue:'doubleValue' in v?v.doubleValue:'booleanValue' in v?v.booleanValue:'timestampValue' in v?v.timestampValue.slice(0,10):'arrayValue' in v?(v.arrayValue.values||[]).map(fv):'mapValue' in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,fv(x)])):null;
 async function fetchEvents(){if(CF.firebaseProject){const r=await fetch(`https://firestore.googleapis.com/v1/projects/${CF.firebaseProject}/databases/(default)/documents/events?pageSize=30&key=${CF.firebaseKey}`);if(!r.ok)throw 0;const j=await r.json();return(j.documents||[]).map(d=>({id:d.name.split('/').pop(),...Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,fv(v)]))}))}
  if(sbOn()){const r=await fetch(`${sbUrl()}/rest/v1/events?select=*&order=starts_at.desc&limit=20`,{headers:sbH()});if(!r.ok)throw 0;return r.json()}return null}
