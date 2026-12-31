@@ -172,8 +172,8 @@ body{overscroll-behavior-y:contain}button{-webkit-user-select:none;user-select:n
 .wt-title{font-size:34px;line-height:1.15;margin:4px 0;background:linear-gradient(180deg,#fff,#9FD8FF);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(127,212,255,.7))}
 .wt-title{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}.wt-ic{flex:none}@media(max-width:420px){.wt-title{font-size:28px;gap:8px}}
 .wt-pr{display:flex;align-items:center;gap:10px;margin-top:6px}.wt-pr .bar{flex:1}
-.wt-box{flex:none;width:46px;height:46px;border-radius:12px;border:2.5px solid #1E2247;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.wt-box.open{background:#FFE08A;animation:wtBob 1s infinite alternate}@keyframes wtBob{to{transform:translateY(-3px)}}
+.wt-box{flex:none;position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.wt-box svg{width:46px;height:46px;display:block;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.wt-box.lock svg{filter:grayscale(1) brightness(.6);opacity:.7}.wt-box.got svg{opacity:.5}.wt-price{display:none;position:absolute;bottom:calc(100% + 8px);right:0;white-space:nowrap;align-items:center;gap:8px;background:#1E2247;color:#FFE08A;font-weight:900;font-size:14px;padding:6px 10px;border-radius:12px;border:2px solid #FFE08A;pointer-events:none;z-index:5}.wt-price svg{width:30px;height:30px;flex:none}.wt-box:hover .wt-price,.wt-box.pr .wt-price{display:flex}
+.wt-box.open{animation:wtBeat 1.6s ease-in-out infinite}@keyframes wtBeat{0%,100%{transform:scale(1)}10%{transform:scale(1.18)}20%{transform:scale(1)}30%{transform:scale(1.12)}40%,100%{transform:scale(1)}}
 .wt-sub{font-size:13px;color:#D7E8FF}.wtr .chip{color:#1E2247}
 .wt-row{display:flex;gap:10px;position:relative;padding-bottom:12px}
 .wt-row:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:-2px;width:4px;border-radius:4px;background:rgba(255,255,255,.25)}
@@ -631,10 +631,12 @@ function wtNews(){try{if(!S.profile.name||!S.toured)return;const k=dkey();if(k>W
  const n=S.wint.n||0,T={announce:`❄️ Winters’ Topper starts on 1 Jan! 40 snowy tasks, 50 XP each. Study hours and finished tasks unlock them one by one. Tap to see the event.`,live:`❄️ Winters’ Topper is LIVE! Study and finish tasks to climb 40 steps, 50 XP each. Tap to start.`,mid:`⛄ Winters’ Topper is halfway through! You are at ${n} / ${WT_N}. Keep going, tap to see the next task.`,last:`🎅 Last days of Winters’ Topper! You are at ${n} / ${WT_N}. Finish as many steps as you can before 31 Jan. Tap to open.`};ntAdd({kind:'news',txt:T[ph]})}catch(e){}}
 setTimeout(wtNews,5000);setInterval(wtNews,60000);
 function wtBoxOpen(){return (S.wint.n||0)>=WT_N||wtState()==='after'}
-function wtBox(){const open=wtBoxOpen(),got=!!S.wint.boxGot;return `<div class="wt-box${open&&!got?' open':''}" data-act="wtBox" title="ধরে রাখো">${!open?'🔒':got?'✅':'🎁'}</div>`}
-let wtLP=null,wtLPHit=false;
-document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.wt-box');if(!b)return;wtLPHit=false;clearTimeout(wtLP);wtLP=setTimeout(()=>{wtLPHit=true;const tip=document.createElement('div');tip.className='toast';tip.style.cssText='white-space:normal;text-align:center;line-height:1.4;max-width:240px';tip.innerHTML='<div>🎁 রিওয়ার্ড</div>'+winterSVG(40)+'<div><b>500 XP</b> + Winters’ Topper মেডেল</div>';document.body.appendChild(tip);setTimeout(()=>tip.remove(),2600)},450)});
-const wtLPClear=()=>clearTimeout(wtLP);document.addEventListener('pointerup',wtLPClear);document.addEventListener('pointercancel',wtLPClear);
+function wtBox(){const open=wtBoxOpen(),got=!!S.wint.boxGot;const cls=!open?' lock':got?' got':' open';return `<div class="wt-box${cls}" data-act="wtBox">${GIFTSVG}<span class="wt-price"><b>500 XP</b>${winterSVG(30)}</span></div>`}
+let wtDownAt=0;
+const GIFTSVG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="32" rx="4" fill="#FF5C8A" stroke="#1E2247" stroke-width="3"/><rect x="6" y="18" width="52" height="12" rx="3" fill="#FF7BA4" stroke="#1E2247" stroke-width="3"/><rect x="28" y="18" width="8" height="40" fill="#FFC93C" stroke="#1E2247" stroke-width="2"/><path d="M32 18c-6-10-16-8-13-1 1.5 3 13 1 13 1zM32 18c6-10 16-8 13-1-1.5 3-13 1-13 1z" fill="#FFC93C" stroke="#1E2247" stroke-width="2.5"/></svg>';
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.wt-box');if(!b)return;wtDownAt=Date.now();b.classList.add('pr')});
+const wtPrClear=e=>{const b=e.target.closest&&e.target.closest('.wt-box');if(b)b.classList.remove('pr')};
+document.addEventListener('pointerup',wtPrClear);document.addEventListener('pointercancel',wtPrClear);
 function vWinter(){const st=wtState(),n=Math.min(WT_N,S.wint.n||0),pool={min:wtPool('min'),tasks:wtPool('tasks')};
  let rows='';for(let i=0;i<WT_N;i++){const done=i<n,cur=i===n&&n<WT_N,type=wtType(i),pg=cur?wtProg(i):0,tg=wtTarget(i),ready=cur&&st==='live'&&pg>=tg,cls=done?'done':cur&&st!=='after'&&st!=='before'?'cur':cur?'cur off':'lock';
   const val=type==='min'?pg:pg;
@@ -1003,7 +1005,7 @@ const A={
  selCancel(){SEL=null;const y=window.scrollY;render();window.scrollTo(0,y)},
  selDel(){const ids=Object.keys(SEL||{});if(!ids.length)return;if(!confirm('Delete '+ids.length+' selected task'+(ids.length>1?'s':'')+'?'))return;S.tasks=S.tasks.filter(t=>!ids.includes(String(t.id)));if(S.timer&&S.timer.taskId&&ids.includes(String(S.timer.taskId)))S.timer.taskId=null;S.tdel=1;SEL=null;save();render();toast(ids.length+' task'+(ids.length>1?'s':'')+' deleted 🗑')},
  wtClaim(){if(wtState()!=='live')return;const n=S.wint.n||0;if(n>=WT_N||wtProg(n)<wtTarget(n))return;S.wint.n=n+1;S.totals.events=(S.totals.events||0)+1;if(S.wint.n>=WT_N){S.evDone=S.evDone||[];if(!S.evDone.includes(WT.id))S.evDone.push(WT.id)}addXP(WT.xp);save();party();toast('Winters’ Topper: task '+(n+1)+' done! +'+WT.xp+' XP ❄️');render()},
- wtBox(){if(wtLPHit||!wtBoxOpen()||S.wint.boxGot)return;S.wint.boxGot=1;addXP(500);save();party();toast('🎁 500 XP পেয়েছো!');render()},
+ wtBox(){if(Date.now()-wtDownAt>350||!wtBoxOpen()||S.wint.boxGot)return;S.wint.boxGot=1;addXP(500);save();party();toast('🎁 500 XP পেয়েছো!');render()},
  wtGo(){S.ui.tab='rank';S.ui.rt='events';S.ui.et='personal';save();render();scrollTo(0,0)},
  mo(el){const k=el.dataset.k;S.ui.mo=moOpen()===k?'':k;save();render()},
  ntAskYes(){const d=$('.ntask');if(d)d.remove();Notification.requestPermission().then(r=>{if(r==='granted'){toast('অ্যালার্ট অন হয়েছে 🔔');pushSub();sysNotify('মিউ 🐱','অ্যালার্ট অন হয়েছে! এখন থেকে আমি তোমাকে মনে করিয়ে দেব 💖','welcome')}else toast('Alerts blocked')})},
