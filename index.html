@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-9897985248315368">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#E9F3FF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,6 +15,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Hind+Siliguri:wght@600;700&display=swap" rel="stylesheet">
+<!-- Monojog AdSense settings: edit only after obtaining site approval and completing privacy checks. -->
+<script>
+window.MJ_ADS = {
+  enabled: false,
+  preview: false,
+  privacyReady: false,
+  client: "ca-pub-9897985248315368",
+  focusLeft: "6069749432",
+  focusRight: "3443586090",
+  banner: "3458587484"
+};
+</script>
 <style>
 :root{--ink:#1E2247;--on:#1E2247;--bg:#E9F3FF;--paper:#fff;--soft:#F1F6FF;--mute:#646B94;--acc:#FF5C93;--acc-soft:#FFD3E3;--mint:#2BCB9A;--sun:#FFC93C;--bad:#FF6B6B;--line:#1E2247;--sh:3px 3px 0 var(--line);--r:18px}
 [data-theme=dark]{--ink:#F2F0FF;--bg:#14173A;--paper:#1F2350;--soft:#2A2F66;--mute:#A9AEDD;--line:#0A0C24;--sh:3px 3px 0 var(--line)}
@@ -242,6 +255,22 @@ body{overscroll-behavior-y:contain}button{-webkit-user-select:none;user-select:n
 .lbrow.black-top .ava{border-color:#e7be76;background:#392a48;box-shadow:0 0 9px #f6ca7455}
 .lbrow.black-top .btn{background:#24202e;color:#ffe7b0;border:1px solid #9e7b40;box-shadow:none;border-radius:10px;padding:8px 11px;flex:none}
 .lbrow.black-top .btn:active{transform:scale(.96)}
+/* Monojog 4.0: in-flow ad placements. Never fixed/sticky on mobile. */
+#view > .mj-ad-placement{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:24px 0;padding:0;animation:none!important;min-width:0}
+#view > .mj-ad-focus{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mj-ad-unit{min-width:0;max-width:100%;text-align:center}
+.mj-ad-unit[hidden],#view > .mj-ad-placement[hidden]{display:none!important}
+.mj-ad-label{font-size:11px;color:var(--mute);margin-bottom:8px;font-weight:700}
+.mj-ad-preview{display:grid;place-items:center;min-height:86px;border:1px dashed var(--mute);border-radius:12px;background:var(--soft);color:var(--mute);font-size:12px;text-align:center;padding:12px}
+.mj-ad-focus .mj-ad-preview{min-height:124px}
+.mj-ad-unit ins.adsbygoogle{display:block;min-width:0}
+/* Sticky layout is a local preview ONLY, not a Google ad container. */
+#mj-sticky-preview{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--mj-nav-height,76px) + 12px);width:min(492px,calc(100% - 24px));z-index:18;background:var(--paper);border:1px dashed var(--mute);border-radius:12px;min-height:44px;padding:6px 10px;text-align:center;color:var(--mute);font-size:11px;display:grid;place-items:center}
+#mj-sticky-preview[hidden]{display:none!important}
+body.mj-sticky-preview-on #app{padding-bottom:200px}
+body.mj-sticky-preview-on .fab{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--mj-nav-height,76px) + 82px)}
+body:has(#sheet.open) #mj-sticky-preview,body:has(.ov) #mj-sticky-preview,body:has(#splash:not(.out)) #mj-sticky-preview,body:has(#tour) #mj-sticky-preview,body:has(#grpPop) #mj-sticky-preview,body:has(#wtPop) #mj-sticky-preview,body.deep #mj-sticky-preview,body.selmode #mj-sticky-preview{visibility:hidden;pointer-events:none}
+body:has(#tour) .mj-ad-placement,body:has(#grpPop) .mj-ad-placement,body:has(#wtPop) .mj-ad-placement,body:has(#sheet.open) .mj-ad-placement,body:has(.ov) .mj-ad-placement,body:has(#splash:not(.out)) .mj-ad-placement,body.deep .mj-ad-placement,body.selmode .mj-ad-placement{visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
@@ -250,7 +279,7 @@ body{overscroll-behavior-y:contain}button{-webkit-user-select:none;user-select:n
 <script src="config.js"></script>
 <div id="app"><div id="top"></div><main id="view"></main></div>
 <button class="fab" data-act="bot" aria-label="Chat with মিউ">🤖</button>
-<nav id="nav"></nav>
+<div id="mj-sticky-preview" hidden aria-label="Banner placement preview">Advertisement · Sticky banner layout preview (no Google ad)</div><nav id="nav"></nav>
 <div id="sheet"></div>
 
 <script>
@@ -891,7 +920,7 @@ function vTasks(){const k=dkey(),m=dayMin(k),goal=S.profile.dailyGoal,pct=Math.m
  const wp=Math.min(weekGoal(),weekMin()),wd=S.claimed['w:'+wstart()],wready=wp>=weekGoal()&&!wd;
  return `<div class="card hero" data-act="bot" style="cursor:pointer">${CAT(76)}<div class="bubble">${esc(autoTip())}</div></div>
  ${loginCard()}<div id="tevList">${evTopHTML()}</div><div class="card"><div class="between"><b>Today's study time</b><span class="fd">${fmtMin(m)} / ${fmtMin(goal)}</span></div><div class="muted">Daily limit: ${fmtMin(studyLimit())} · Remaining: ${fmtMin(studyLeft())}</div><div class="bar mint" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>
- <div class="card ch"><div class="between"><b>${c.icon} Daily challenge</b><span class="chip" style="--c:#fff">+${c.reward} XP</span></div><div style="margin:6px 0 8px">${esc(c.title)}</div><div class="bar"><i style="width:${cp/c.target*100}%"></i></div>
+ <template data-mj-ad="tasks"></template><div class="card ch"><div class="between"><b>${c.icon} Daily challenge</b><span class="chip" style="--c:#fff">+${c.reward} XP</span></div><div style="margin:6px 0 8px">${esc(c.title)}</div><div class="bar"><i style="width:${cp/c.target*100}%"></i></div>
  <div class="between" style="margin-top:8px"><span class="muted" style="color:inherit">${cdone?'Claimed ✅':`${cp} / ${c.target}`}</span>${cready?'<button class="btn pri" data-act="claimC">Claim reward 🎁</button>':''}</div>
  <div style="border-top:2px dashed currentColor;margin:10px 0 8px;opacity:.5"></div><div class="between"><b>📆 Weekly: study ${fmtMin(weekGoal())}</b><span class="chip" style="--c:#fff">+300 XP</span></div><div class="bar" style="margin-top:6px"><i style="width:${wp/weekGoal()*100}%"></i></div>
  <div class="between" style="margin-top:8px"><span style="font-size:13px">${wd?'Claimed ✅':`${fmtMin(wp)} / ${fmtMin(weekGoal())}`}</span>${wready?'<button class="btn pri" data-act="claimW">Claim 🎁</button>':''}</div></div>
@@ -907,7 +936,7 @@ function vFocus(){const T=S.timer,open=S.tasks.filter(t=>!t.done),task=S.tasks.f
  ${task?'':`<label>Subject</label><select data-chg="fsubj">${S.subjects.map(s=>`<option ${s.name===(S.ui.fsubj||S.subjects[0].name)?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`}
  <label>Length</label><div class="seg">${[15,25,45,60,90,120,180,240].map(m=>`<button class="${dur===m?'on':''}" data-act="fmin" data-v="${m}">${m}m</button>`).join('')}${task&&![15,25,45,60,90,120,180,240].includes(Math.max(5,task.min-(task.spent||0)))?`<button class="${dur===Math.max(5,task.min-(task.spent||0))?'on':''}" data-act="fmin" data-v="${Math.max(5,task.min-(task.spent||0))}">Task: ${Math.max(5,task.min-(task.spent||0))}m</button>`:''}</div>
  <div class="row"><button class="btn" data-act="sound">${S.settings.sound?'🌧 Sound on':'🔇 Sound off'}</button><button class="btn pri" data-act="start">Start focus</button></div>`;
- return `<h2>Focus</h2><div class="card ${run?'run':''}" style="text-align:center">${ring}<div style="text-align:left">${ctrl}</div></div><div class="card muted">Tasks finish automatically when their timer runs out. Every finished minute is added to your daily graph and earns XP. Daily logging limit: ${fmtMin(studyLimit())}. Remaining: ${fmtMin(studyLeft())}. Max 4h/session. Take breaks as needed. 🍅</div>`}
+ return `<h2>Focus</h2><div class="card ${run?'run':''}" style="text-align:center">${ring}<div style="text-align:left">${ctrl}</div></div><template data-mj-ad="focus"></template><div class="card muted">Tasks finish automatically when their timer runs out. Every finished minute is added to your daily graph and earns XP. Daily logging limit: ${fmtMin(studyLimit())}. Remaining: ${fmtMin(studyLeft())}. Max 4h/session. Take breaks as needed. 🍅</div>`}
 function barChart(n){const data=[];for(let i=n-1;i>=0;i--){const d=addDays(new Date(),-i),k=dkey(d);data.push({k,d,m:dayMin(k)})}
  const W=340,H=170,pl=6,pb=20,pt=14,goal=S.profile.dailyGoal,max=Math.max(goal,...data.map(x=>x.m),30)*1.1,bw=(W-pl)/n,ch=H-pb-pt;
  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Study minutes per day">`;
@@ -927,13 +956,13 @@ function vStats(){const n=S.ui.range,k=dkey(),mo=sumDays(30),wk=weekMin(),pw=(()
  const per={};for(let i=0;i<7;i++){const L=S.log[dkey(addDays(new Date(),-i))];if(L)for(const s in L.subj)per[s]=(per[s]||0)+L.subj[s]}const top=Object.entries(per).sort((a,b)=>b[1]-a[1])[0];
  const diff=pw?Math.round((wk-pw)/pw*100):null;
  return `<h2>Progress</h2><div class="grid2"><div class="card"><div class="muted">Today</div><div class="big-n">${fmtMin(dayMin(k))}</div></div><div class="card"><div class="muted">This week</div><div class="big-n">${fmtMin(wk)}</div></div><div class="card"><div class="muted">Last 30 days</div><div class="big-n">${fmtMin(mo)}</div></div><div class="card"><div class="muted">Daily average</div><div class="big-n">${fmtMin(Math.round(mo/30))}</div></div></div>
- <div class="card"><div class="between"><b>Daily study time</b><div class="seg" style="margin:0">${[7,30].map(v=>`<button class="${n===v?'on':''}" data-act="range" data-v="${v}">${v} days</button>`).join('')}</div></div><div style="margin-top:8px">${barChart(n)}</div><div id="barInfo" class="muted" style="min-height:20px">Tap a bar to see that day.</div></div>
+ <template data-mj-ad="stats"></template><div class="card"><div class="between"><b>Daily study time</b><div class="seg" style="margin:0">${[7,30].map(v=>`<button class="${n===v?'on':''}" data-act="range" data-v="${v}">${v} days</button>`).join('')}</div></div><div style="margin-top:8px">${barChart(n)}</div><div id="barInfo" class="muted" style="min-height:20px">Tap a bar to see that day.</div></div>
  <div class="card"><b>Subjects (30 days)</b><div style="margin-top:8px">${donut()}</div></div>
  ${monthCards()}
  <div class="card"><b>Weekly report</b><div style="margin-top:6px;font-size:14.5px">You studied ${fmtMin(wk)} this week${diff===null?'.':` (${diff>=0?'+':''}${diff}% vs last week).`} You finished ${wd} task${wd===1?'':'s'}${top?` and spent most time on ${esc(top[0])}.`:'.'}<br>You hit your goal on ${hit} of the last 30 days.${best.m?`<br>Best day: ${fmtDate(best.k)} with ${fmtMin(best.m)}.`:''}${hasH?`<br>You focus best around ${hh(new Date(2000,0,1,bh))}.`:''}</div></div>`}
 const ranges=()=>{};
 function vTools(){const t=S.ui.tools,tabs=[['cards','🃏 Cards'],['habits','🌱 Habits'],['exams','🎯 Exams'],['syl','📚 Syllabus'],['notes','📝 Notes']];
- return `<h2>Tools</h2><div class="seg scroll">${tabs.map(([v,n])=>`<button class="${t===v?'on':''}" data-act="tools" data-v="${v}">${n}</button>`).join('')}</div>`+({cards:tCards,habits:tHabits,exams:tExams,syl:tSyl,notes:tNotes}[t])()}
+ return `<h2>Tools</h2><div class="seg scroll">${tabs.map(([v,n])=>`<button class="${t===v?'on':''}" data-act="tools" data-v="${v}">${n}</button>`).join('')}</div>`+({cards:tCards,habits:tHabits,exams:tExams,syl:tSyl,notes:tNotes}[t])()+'<template data-mj-ad="tools"></template>'}
 function tCards(){const k=dkey(),due=S.cards.filter(c=>c.due<=k),decks={};S.cards.forEach(c=>(decks[c.deck]=decks[c.deck]||[]).push(c));
  return `<div class="card"><div class="between"><b>${due.length} card${due.length===1?'':'s'} due</b><button class="btn pri" data-act="newCard">+ Add card</button></div>${due.length?'<button class="btn mint wide" data-act="review">Start review 🧠</button>':`<div class="muted" style="margin-top:6px">${S.cards.length?'All caught up. Nice!':'Make cards for formulas, words or dates, then review them here.'}</div>`}</div>
  ${Object.entries(decks).map(([d,cs])=>`<div class="card"><b>${esc(d)}</b> <span class="muted">${cs.length} cards</span>${cs.map(c=>`<div class="between" style="margin-top:8px;font-size:14px"><span style="flex:1;overflow-wrap:anywhere">${esc(c.q)}</span><button class="x" data-act="delCard" data-id="${c.id}" aria-label="Delete card">✕</button></div>`).join('')}</div>`).join('')}`}
@@ -1008,7 +1037,7 @@ function peekProfile(s){const xp=s.season_key===seasonKey()?s.xp_season||0:0;she
 const RAR=[['Common','#C98B5B'],['Rare','#9AA4BF'],['Epic','#FFB300'],['Mythic','#3D9BFF']];
 function vProfile(){const s=myProf(),pf=[S.profile.bio,S.profile.fav,S.profile.title,(S.profile.showcase||[]).length,S.profile.frame!=='pink'||S.profile.banner!=='sunrise',S.auth].filter(Boolean).length,n=BADGES.filter(b=>S.badges[b[0]]).length;
  return `<h2>Profile</h2>${pHead(s)}<div class="card"><div class="between"><b>Profile strength</b><span class="fd">${pf}/6</span></div><div class="bar mint" style="margin-top:6px"><i style="width:${pf/6*100}%"></i></div><div class="muted" style="margin-top:6px">Add a bio, favourite subject, title, showcase badges, a custom look and sign in to reach 6/6.</div></div>
- <div class="row" style="margin-bottom:14px"><button class="btn pri" data-act="editProf">✏️ Edit profile</button><button class="btn" data-act="settings">⚙ Settings</button></div>${sbOn()&&!S.auth?'<button class="btn mint wide" style="margin:0 0 14px" data-act="gLogin">Sign in with Google</button>':''}
+ <template data-mj-ad="profile"></template><div class="row" style="margin-bottom:14px"><button class="btn pri" data-act="editProf">✏️ Edit profile</button><button class="btn" data-act="settings">⚙ Settings</button></div>${sbOn()&&!S.auth?'<button class="btn mint wide" style="margin:0 0 14px" data-act="gLogin">Sign in with Google</button>':''}
  <div id="hist"></div>${clanMedCard()}${statsRanks(s)}
  <h3>Trophy case · ${n}/${BADGES.length}</h3>${[3,2,1,0].map(r=>`<div class="muted" style="margin:8px 0 4px;color:${RAR[r][1]};font-weight:800">${RAR[r][0]}</div><div class="badges">${BADGES.filter(b=>b[5]===r).map(b=>`<div class="bd r${r} ${S.badges[b[0]]?'':'off'}"><b>${b[1]}</b>${esc(b[2])}<div class="muted" style="font-size:10px">${esc(b[3])}</div></div>`).join('')}</div>`).join('')}
  <button class="btn wide" data-act="tour">🐱 Replay the tour</button>`}
@@ -1069,7 +1098,7 @@ let TR=null;
 const tcard=re=>[...document.querySelectorAll('#view .card')].find(c=>re.test(c.textContent));
 function tourEl(st){const a=st.s;if(!a)return null;try{return typeof a==='function'?(a()||null):document.querySelector(a)}catch(e){return null}}
 function showGroupPop(){const o=document.createElement('div');o.id='grpPop';o.style.cssText='position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(20,23,58,.6);padding:20px';o.innerHTML='<div class="card" style="max-width:340px;width:100%;text-align:center"><div style="font-size:40px">👥</div><p style="font-size:16px;line-height:1.5;margin:10px 0 16px">যোগাযোগ, মতামত কিংবা ফ্রেন্ড খোঁজার জন্য নিচের গ্রুপটায় সবাই জয়েন করো 👇</p><a class="btn mint wide" style="display:block;text-decoration:none;margin:0 0 8px" href="https://web.facebook.com/share/g/1G3Nk9R73H/" target="_blank" rel="noopener">গ্রুপে জয়েন করো</a><button class="btn wide" id="grpPopX">পরে দেখব</button></div>';document.body.appendChild(o);const done=()=>{S.grpPopV=1;save()};o.querySelector('a').onclick=done;o.querySelector('#grpPopX').onclick=()=>{done();o.remove();afterPops()}}
-function afterOnboard(){if(S.grpPopV!==1&&S.profile.name)showGroupPop();else afterPops()}
+function afterOnboard(){mjAdBooted=true;mjAdSchedule();if(S.grpPopV!==1&&S.profile.name)showGroupPop();else afterPops()}
 function afterPops(){if(!winterPop())dailyGate()}
 function winterPop(){if(dkey()>'2027-01-10'||!S.profile.name)return false;const ad=wtAd();if(!ad)return false;const o=document.createElement('div');o.id='wtPop';o.style.cssText='position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;background:rgba(20,23,58,.6);padding:18px';o.innerHTML='<div style="position:relative;width:100%;max-width:360px"><button id="wtPopX" aria-label="Close" style="position:absolute;top:-12px;right:-12px;z-index:3;width:34px;height:34px;border-radius:50%;border:2.5px solid #1E2247;background:#fff;font-size:16px;font-weight:900;cursor:pointer;padding:0">✕</button>'+ad+'<button class="btn mint wide" id="wtPopGo" data-act="wtGo" style="margin-top:10px">ইভেন্টে যাও ❄️</button></div>';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target.closest('.wtad'))o.remove()});o.querySelector('#wtPopX').onclick=()=>{o.remove();dailyGate()};o.querySelector('#wtPopGo').onclick=()=>o.remove();return true}
 function tourStart(replay){if(TR)return;closeSheet();
@@ -1189,7 +1218,7 @@ const A={
  close:closeSheet,attach(){$('#fileIn').click()},cam(){$('#camIn').click()},rmatt(){ATT=null;$('#attbox').innerHTML=''},
  gFree(){S.adDay={d:dkey(),mode:'free',shown:0,t:0};save();$('#gate').remove();showAd()},
  gDonate(){$('#gate .card').innerHTML=`<h2>Thank you! 💖</h2><p>${esc(CF.donateText)}</p>${CF.donateUrl?`<a class="btn mint wide" style="display:block;text-decoration:none" href="${esc(CF.donateUrl)}" target="_blank" rel="noopener">Open donation page</a>`:''}<button class="btn pri wide" data-act="gDone">I have donated, no ads today</button><button class="btn wide" data-act="gFree">Maybe later, use free</button>`},
- gDone(){S.adDay={d:dkey(),mode:'donated',shown:0,t:0};save();$('#gate').remove();toast('Thank you so much! 💖')},
+ gDone(){S.adDay={d:dkey(),mode:'donated',shown:0,t:0};save();$('#gate').remove();render();toast('Thank you so much! 💖')},
  adClose(){$('#adov').remove();S.adDay.shown++;S.adDay.t=Date.now();save()},
  tab(el){S.ui.tab=el.dataset.v;save();render();scrollTo(0,0)},
  filter(el){S.ui.filter=el.dataset.v;render()},
@@ -1290,12 +1319,111 @@ document.addEventListener('change',e=>{const el=e.target;if(el.id==='gc_video'){
  const c=el.dataset&&el.dataset.chg;if(c==='ftask'){S.ui.ftask=el.value;const t=S.tasks.find(x=>x.id===el.value);if(t)S.ui.fmin=Math.min(240,Math.max(1,t.min-(t.spent||0)));render()}if(c==='fsubj'){S.ui.fsubj=el.value}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='gc_t'){e.preventDefault();const b=$('#gcRow [data-act=grSend]');if(b&&!b.disabled)b.click();return}if(e.key==='Enter'&&e.target.id==='botIn'){e.preventDefault();botSend(e.target.value)}});
 
+/* ---------- AdSense manual placements (no refresh, no forced video) ---------- */
+const mjAdCfg=Object.freeze({...window.MJ_ADS});
+const mjAdStarted=new Set();
+const mjAdTab=new Set(['tasks','focus','stats','tools','profile']);
+let mjAdBox=null,mjAdObserver=null,mjAdFrame=0,mjAdLoader=false,mjAdBooted=false;
+const mjAdStandalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches;
+const mjAdClientOK=()=>/^ca-pub-\d{16}$/.test(mjAdCfg.client);
+const mjAdSlotOK=v=>/^\d{10}$/.test(String(v));
+function mjAdMode(){
+ if(mjAdCfg.preview===true)return 'preview';
+ // Only ordinary HTTPS web browsing for the initial integration; no installed PWA requests.
+ if(mjAdCfg.enabled===true&&mjAdCfg.privacyReady===true&&mjAdClientOK()&&location.protocol==='https:'&&!mjAdStandalone())return 'live';
+ return '';
+}
+function mjAdAllowed(tab){
+ return mjAdTab.has(tab)&&classOK()&&!!S.profile.name&&(!sbOn()||!!S.auth||!!S.guest)&&!(S.adDay.d===dkey()&&S.adDay.mode==='donated')&&!S.timer&&!S.ui.deep&&!SEL;
+}
+function mjAdBlocked(){
+ return !mjAdBooted||document.hidden||LOCK||!!document.querySelector('#sheet.open,.ov,#splash:not(.out),#classGate,#updateNotice,#tour,#grpPop,#wtPop');
+}
+function mjAdClear(){
+ if(mjAdObserver)mjAdObserver.disconnect();mjAdObserver=null;
+ if(mjAdBox)mjAdBox.remove();mjAdBox=null;
+}
+function mjAdMake(tab,mode){
+ const focus=tab==='focus';
+ const slots=focus?[['focusLeft',mjAdCfg.focusLeft],['focusRight',mjAdCfg.focusRight]]:[['banner',mjAdCfg.banner]];
+ const box=document.createElement('section');box.className='mj-ad-placement'+(focus?' mj-ad-focus':'');
+ box.dataset.tab=tab;box.dataset.mode=mode;box.setAttribute('aria-label','Advertisements');
+ for(const [name,slot] of slots){
+  if(mode==='live'&&(!mjAdSlotOK(slot)||(name==='focusRight'&&slot===mjAdCfg.focusLeft)))continue;
+  const unit=document.createElement('div');unit.className='mj-ad-unit';unit.dataset.slot=String(slot);unit.dataset.name=name;
+  const label=document.createElement('div');label.className='mj-ad-label';label.textContent='Advertisement';unit.append(label);
+  if(mode==='preview'){const p=document.createElement('div');p.className='mj-ad-preview';p.textContent=(focus?(name==='focusLeft'?'Left ad':'Right ad'):'In-page banner')+' · Layout preview';unit.append(p)}
+  box.append(unit);
+ }
+ return box.childElementCount?box:null;
+}
+function mjAdLoad(){
+ if(mjAdLoader)return;mjAdLoader=true;
+ const script=document.createElement('script');script.async=true;script.crossOrigin='anonymous';
+ script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(mjAdCfg.client);
+ document.head.append(script);
+}
+function mjAdMaybe(){
+ if(!mjAdBox||mjAdBox.dataset.mode!=='live'||mjAdBlocked()||!mjAdAllowed(S.ui.tab)||mjAdMode()!=='live'||!mjAdBox.isConnected)return;
+ const tab=mjAdBox.dataset.tab;
+ // At most one batch per tab in this document. App re-renders and tab returns never reload it.
+ if(mjAdStarted.has(tab)||!mjAdBox.getClientRects().length)return;
+ const rect=mjAdBox.getBoundingClientRect();
+ const focus=tab==='focus',minUnitWidth=focus?120:180;
+ if(rect.width<(focus?256:180)||rect.bottom<=0||rect.top>=innerHeight)return;
+ mjAdStarted.add(tab);
+ for(const unit of mjAdBox.children){
+  if(unit.getBoundingClientRect().width<minUnitWidth){unit.hidden=true;continue}
+  const ad=document.createElement('ins');ad.className='adsbygoogle';ad.style.display='block';
+  ad.dataset.adClient=mjAdCfg.client;ad.dataset.adSlot=unit.dataset.slot;
+  ad.dataset.adFormat='auto';ad.dataset.fullWidthResponsive=focus?'false':'true';
+  // Conservative child-directed treatment for every visitor; never infer age from class.
+  ad.setAttribute('data-tag-for-age-treatment','1');
+  unit.append(ad);
+  try{mjAdLoad();(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){console.warn('[Monojog ads] request unavailable',e)}
+ }
+}
+function mjAdSchedule(){
+ if(mjAdFrame||!mjAdBox||mjAdBox.dataset.mode!=='live'||mjAdStarted.has(mjAdBox.dataset.tab))return;
+ mjAdFrame=requestAnimationFrame(()=>{mjAdFrame=0;mjAdMaybe()});
+}
+function mjAdRender(html){
+ const view=$('#view'),tab=S.ui.tab,mode=mjAdMode();
+ const sticky=mode==='preview'&&tab!=='focus'&&mjAdAllowed(tab);
+ $('#mj-sticky-preview').hidden=!sticky;document.body.classList.toggle('mj-sticky-preview-on',sticky);
+ const temp=document.createElement('template');temp.innerHTML=html;
+ const marker=temp.content.querySelector('template[data-mj-ad]');
+ // Live ads must never be recreated on tab switches, timer starts, or other re-renders.
+ if(!marker||!mode||sticky||!mjAdAllowed(tab)||(mode==='live'&&mjAdStarted.has(tab)&&(!mjAdBox||mjAdBox.dataset.tab!==tab))){
+  mjAdClear();if(marker)marker.remove();view.replaceChildren(temp.content);return;
+ }
+ const same=mjAdBox&&mjAdBox.isConnected&&mjAdBox.dataset.tab===tab&&mjAdBox.dataset.mode===mode;
+ if(!same){mjAdClear();mjAdBox=mjAdMake(tab,mode)}
+ if(!mjAdBox){marker.remove();view.replaceChildren(temp.content);return}
+ if(!same){
+  marker.replaceWith(mjAdBox);view.replaceChildren(temp.content);
+  if(mode==='live'&&'IntersectionObserver' in window){mjAdObserver=new IntersectionObserver(mjAdSchedule,{threshold:0});mjAdObserver.observe(mjAdBox)}
+ }else{
+  // Preserve the ad DOM node and iframe itself; replace only the app content around it.
+  let before=document.createDocumentFragment(),after=document.createDocumentFragment(),passed=false;
+  for(const node of [...temp.content.childNodes]){if(node===marker){passed=true;continue}(passed?after:before).append(node)}
+  for(const node of [...view.childNodes])if(node!==mjAdBox)node.remove();
+  view.insertBefore(before,mjAdBox);view.append(after);
+ }
+ mjAdSchedule();
+}
+if('ResizeObserver' in window)new ResizeObserver(()=>{const n=$('#nav');if(n)document.documentElement.style.setProperty('--mj-nav-height',n.getBoundingClientRect().height+'px')}).observe($('#nav'));
+window.addEventListener('scroll',mjAdSchedule,{passive:true});
+window.addEventListener('resize',mjAdSchedule,{passive:true});
+document.addEventListener('visibilitychange',mjAdSchedule);
+new MutationObserver(mjAdSchedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+
 /* ---------- render ---------- */
 const TABS=[['tasks','✅','Tasks'],['focus','🍅','Focus'],['stats','📊','Stats'],['rank','🏆','Rank'],['tools','🧰','Tools'],['profile','👤','Me']];
 function render(){const st=S.settings,a=ACC[st.accent]||ACC.pink,r=document.documentElement;r.style.setProperty('--acc',a[0]);r.style.setProperty('--acc-soft',a[1]);r.dataset.theme=st.dark?'dark':'light';
  if(S.ui.tab!=='tasks')SEL=null;document.body.classList.toggle('selmode',!!SEL);
  document.body.classList.toggle('deep',!!S.ui.deep&&S.ui.tab==='focus');
- $('#top').innerHTML=vTop();$('#view').innerHTML=({tasks:()=>vTasks()+selBar(),focus:vFocus,stats:vStats,rank:vRank,tools:vTools,profile:vProfile})[S.ui.tab]();
+ $('#top').innerHTML=vTop();mjAdRender(({tasks:()=>vTasks()+selBar(),focus:vFocus,stats:vStats,rank:vRank,tools:vTools,profile:vProfile})[S.ui.tab]());
  $('#nav').innerHTML=TABS.map(([v,i,n])=>`<button class="${S.ui.tab===v?'on':''}" data-act="tab" data-v="${v}"><span class="i">${i}</span>${n}</button>`).join('');
  if(S.ui.tab==='rank')rankLoad();if(S.ui.tab==='profile')fillHist(S.profile.uid);uiUnread(false)}
 authFromHash();navArm();seasonRoll();cleanDone();render();setInterval(cleanDone,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cleanDone()});setInterval(ntTick,30000);setTimeout(ntTick,4000);setInterval(()=>{if(!document.hidden)checkInvites(true)},120000);window.addEventListener('online',sync);setInterval(sync,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}});$('.fab').innerHTML=CAT(42);
